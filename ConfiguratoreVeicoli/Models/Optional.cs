@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ConfiguratoreVeicoli.Models
 {
-    //con record rendo un dato (come l'optional del catalogo) immutibile durante l'esecuzione
+    //uso record perché è un pacchetto di dati. con record rendo un dato (come l'optional del catalogo) immutibile durante l'esecuzione
     public record Optional(
         string Codice,
         string Descrizione,

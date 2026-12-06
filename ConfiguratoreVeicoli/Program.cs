@@ -1,17 +1,13 @@
 ﻿using ConfiguratoreVeicoli.Models;
-using System.Text.Json;
+using ConfiguratoreVeicoli.Services;
 
-string percorso = Path.Combine(AppContext.BaseDirectory, "catalogo.json");
-string json = File.ReadAllText(percorso);
 
 //per far mostrare il simbolo €
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 
-//ignorare maiuscole e minuscole, perché nel JSON hai scritto codice e nel record Codice
-JsonSerializerOptions options = new JsonSerializerOptions();
-options.PropertyNameCaseInsensitive = true;
+string percorso = Path.Combine(AppContext.BaseDirectory, "catalogo.json");
+Catalogo catalogo = new Catalogo(percorso);
 
-List<Optional>? catalogo = JsonSerializer.Deserialize<List<Optional>>(json, options);
 
 if (catalogo == null)
 {
@@ -21,7 +17,7 @@ if (catalogo == null)
 
 Console.WriteLine("Optional disponibili:");
 
-foreach (Optional optional in catalogo)
+foreach (Optional optional in catalogo.OttieniTutti())
 {
     Console.WriteLine($"{optional.Codice} - {optional.Descrizione} - {optional.Prezzo} €");
 }
