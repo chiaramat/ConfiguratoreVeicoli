@@ -1,0 +1,58 @@
+﻿[
+  {
+    "codice": "001",
+    "descrizione": "Navigatore",
+    "prezzo": 500,
+    "richiede": [],
+    "incompatibileCon": []
+  },
+  {
+    "codice": "002",
+    "descrizione": "Telecamera posteriore",
+    "prezzo": 300,
+    "richiede": [ "003" ],
+    "incompatibileCon": []
+  },
+  {
+    "codice": "003",
+    "descrizione": "Sensori di parcheggio",
+    "prezzo": 200,
+    "richiede": [],
+    "incompatibileCon": []
+  },
+  {
+    "codice": "004",
+    "descrizione": "Pacchetto tecnologia",
+    "prezzo": 800,
+    "richiede": [ "001", "002" ],
+    "incompatibileCon": []
+  },
+  {
+    "codice": "005",
+    "descrizione": "Cerchi da 18\"",
+    "prezzo": 400,
+    "richiede": [],
+    "incompatibileCon": [ "006" ]
+  },
+  {
+    "codice": "006",
+    "descrizione": "Cerchi da 20\"",
+    "prezzo": 700,
+    "richiede": [],
+    "incompatibileCon": [ "007" ]
+  },
+  {
+    "codice": "007",
+    "descrizione": "Tetto panoramico",
+    "prezzo": 900,
+    "richiede": [],
+    "incompatibileCon": []
+  },
+  {
+    "codice": "008",
+    "descrizione": "Impianto audio premium",
+    "prezzo": 600,
+    "richiede": [ "001" ],
+    "incompatibileCon": []
+  }
+]
