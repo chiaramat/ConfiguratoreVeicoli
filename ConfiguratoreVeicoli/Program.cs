@@ -21,3 +21,17 @@ foreach (Optional optional in catalogo.OttieniTutti())
 {
     Console.WriteLine($"{optional.Codice} - {optional.Descrizione} - {optional.Prezzo} €");
 }
+
+Configurazione configurazione = new Configurazione(catalogo);
+
+Console.WriteLine(configurazione.Aggiungi("001").Messaggio);
+Console.WriteLine(configurazione.Aggiungi("004").Messaggio);
+Console.WriteLine(configurazione.Aggiungi("001").Messaggio);
+Console.WriteLine(configurazione.Aggiungi("999").Messaggio);
+
+Console.WriteLine("Selezionati:");
+foreach (Optional optional in configurazione.OttieniSelezionati())
+{
+    Console.WriteLine($"{optional.Codice} - {optional.Descrizione}");
+}
+Console.WriteLine($"Totale: {configurazione.CalcolaTotale()} €");
