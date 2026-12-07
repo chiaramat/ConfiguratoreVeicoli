@@ -42,5 +42,24 @@ namespace ConfiguratoreVeicoli.Services
         {
             return _elenco[codice];
         }
+
+        public bool AreIncompatible(string codiceA, string codiceB)
+        {
+            Optional a = Ottieni(codiceA);
+            Optional b = Ottieni(codiceB);
+
+            if (a.IncompatibileCon.Contains(codiceB))
+            {
+                return true;
+            }
+
+            if (b.IncompatibileCon.Contains(codiceA))
+            {
+                return true;
+            }
+
+            return false;
+
+        }
     }
 }

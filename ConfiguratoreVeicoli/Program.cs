@@ -24,12 +24,12 @@ foreach (Optional optional in catalogo.OttieniTutti())
 
 Configurazione configurazione = new Configurazione(catalogo);
 
-Console.WriteLine(configurazione.Aggiungi("001").Messaggio);
-Console.WriteLine(configurazione.Aggiungi("004").Messaggio);
-Console.WriteLine(configurazione.Aggiungi("001").Messaggio);
-Console.WriteLine(configurazione.Aggiungi("999").Messaggio);
+Console.WriteLine(configurazione.Aggiungi("005").Messaggio);
+Console.WriteLine(configurazione.Aggiungi("006").Messaggio);
+Console.WriteLine(configurazione.Aggiungi("007").Messaggio);
+Console.WriteLine(configurazione.Aggiungi("008").Messaggio);
 
-Console.WriteLine("Selezionati:");
+Console.WriteLine("Selezionati:"); 
 foreach (Optional optional in configurazione.OttieniSelezionati())
 {
     Console.WriteLine($"{optional.Codice} - {optional.Descrizione}");

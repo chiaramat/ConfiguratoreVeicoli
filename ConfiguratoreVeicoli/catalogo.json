@@ -52,7 +52,7 @@
     "codice": "008",
     "descrizione": "Impianto audio premium",
     "prezzo": 600,
-    "richiede": [ "001" ],
+    "richiede": [ "001"],
     "incompatibileCon": []
   }
 ]
