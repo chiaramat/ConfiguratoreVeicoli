@@ -13,7 +13,7 @@ namespace ConfiguratoreVeicoli.Services
 
             string json = File.ReadAllText(percorsoFile);
 
-            //ignorare maiuscole e minuscole, perché nel JSON hai scritto codice e nel record Codice
+            //ignorare maiuscole e minuscole (nel JSON c'è scritto codice, nel record Codice)
             JsonSerializerOptions options = new JsonSerializerOptions();
             options.PropertyNameCaseInsensitive = true;
 
@@ -48,12 +48,7 @@ namespace ConfiguratoreVeicoli.Services
             Optional a = Ottieni(codiceA);
             Optional b = Ottieni(codiceB);
 
-            if (a.IncompatibileCon.Contains(codiceB))
-            {
-                return true;
-            }
-
-            if (b.IncompatibileCon.Contains(codiceA))
+            if (a.IncompatibileCon.Contains(codiceB) || b.IncompatibileCon.Contains(codiceA))
             {
                 return true;
             }

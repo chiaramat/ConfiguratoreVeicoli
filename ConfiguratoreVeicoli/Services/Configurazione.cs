@@ -27,7 +27,6 @@ namespace ConfiguratoreVeicoli.Services
             List<string> daAggiungere = TrovaConDipendenze(codice);
 
             //controllo che tutte le dipendenze esistano nel catalogo 
-
             foreach (string c in daAggiungere)
             {
                 if (!_catalogo.Esiste(c))
@@ -39,6 +38,7 @@ namespace ConfiguratoreVeicoli.Services
             //controllo incompatibilità
             foreach (string nuovo in daAggiungere)
             {
+                //confronta ogni optional in arrivo (selezionato + dipendenze) con quelli già presenti
                 foreach (string presente in _selezionati)
                 {
                     if (_catalogo.AreIncompatible(nuovo, presente))
@@ -47,6 +47,7 @@ namespace ConfiguratoreVeicoli.Services
                     }
                 }
 
+                //confronta tutti gli optional in arrivo tra di loro
                 foreach (string altro in daAggiungere)
                 {
                     if (nuovo != altro && _catalogo.AreIncompatible(nuovo, altro))
@@ -71,6 +72,27 @@ namespace ConfiguratoreVeicoli.Services
 
         }
 
+        public Risultato Rimuovi(string codice)
+        {
+            if (!_catalogo.Esiste(codice))
+            {
+                return new Risultato(false, $"L'optional {codice} non esiste.");
+            }
+
+            if (!_selezionati.Contains(codice))
+            {
+                return new Risultato(false, $"L'optional {codice} non è nella configurazione.");
+            }
+
+            List<string> daRimuovere = TrovaDipendenti(codice);
+
+            foreach (string s in daRimuovere)
+            {
+                _selezionati.Remove(s);
+            }
+
+            return new Risultato(true, $"Rimossi: {string.Join(", ", daRimuovere)}");
+        }
         public List<Optional> OttieniSelezionati()
         {
             List<Optional> lista = new List<Optional>();
@@ -115,6 +137,27 @@ namespace ConfiguratoreVeicoli.Services
                     }
                 }
                     
+            }
+
+            return trovati;
+        }
+
+        private List<string> TrovaDipendenti(string codice) 
+        {
+            List<string> trovati = new List<string>();
+            trovati.Add(codice);
+
+            for ( int i = 0; i < trovati.Count; i++)
+            {
+                foreach (string selezionato in _selezionati)
+                {
+                    Optional optional =_catalogo.Ottieni(selezionato);
+
+                    if (optional.Richiede.Contains(trovati[i]) && !trovati.Contains(selezionato))
+                    {
+                        trovati.Add(selezionato);
+                    }
+                }
             }
 
             return trovati;
