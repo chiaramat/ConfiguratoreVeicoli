@@ -1,10 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace ConfiguratoreVeicoli.Models
+﻿namespace ConfiguratoreVeicoli.Models
 {
-    public record Risultato (bool Successo, string Messaggio);
+    // Classe immutabile: esito di un'operazione (riuscita sì/no + messaggio)
+    public class Risultato
+    {
+        public bool Successo { get; }
+        public string Messaggio { get; }
+
+        public Risultato(bool successo, string messaggio)
+        {
+            Successo = successo;
+            Messaggio = messaggio;
+        }
+    }
 }

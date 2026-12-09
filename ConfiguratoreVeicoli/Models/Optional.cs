@@ -1,18 +1,22 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace ConfiguratoreVeicoli.Models
+﻿namespace ConfiguratoreVeicoli.Models
 {
-    //uso record perché è un pacchetto di dati. con record rendo un dato (come l'optional del catalogo) immutibile durante l'esecuzione
-    public record Optional(
-        string Codice,
-        string Descrizione,
-        decimal Prezzo,
-        List<string> Richiede,
-        List<string> IncompatibileCon );
+    // Classe immutabile: i valori si impostano solo nel costruttore
+    // e dopo la creazione non si possono più modificare.
+    public class Optional
+    {
+        public string Codice { get; }
+        public string Descrizione { get; }
+        public decimal Prezzo { get; }
+        public IReadOnlyList<string> Richiede { get; }
+        public IReadOnlyList<string> IncompatibileCon { get; }
 
-    
+        public Optional(string codice, string descrizione, decimal prezzo, IReadOnlyList<string> richiede, IReadOnlyList<string> incompatibileCon)
+        {
+            Codice = codice;
+            Descrizione = descrizione;
+            Prezzo = prezzo;
+            Richiede = richiede;
+            IncompatibileCon = incompatibileCon;
+        }
+    }
 }

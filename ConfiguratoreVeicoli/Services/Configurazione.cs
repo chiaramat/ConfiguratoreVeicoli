@@ -24,6 +24,7 @@ namespace ConfiguratoreVeicoli.Services
                 return new Risultato(false, $"L'optional {codice} è già nella configurazione.");
             }
 
+
             List<string> daAggiungere = TrovaConDipendenze(codice);
 
             //controllo che tutte le dipendenze esistano nel catalogo 
@@ -119,6 +120,8 @@ namespace ConfiguratoreVeicoli.Services
 
         private List<string> TrovaConDipendenze(string codice)
         {
+            //leggo la lista "Richiede" dell'optional da aggiungere e di ciascuno di quelli trovati
+
             List<string> trovati = new List<string>();
             trovati.Add(codice);
 
@@ -144,6 +147,8 @@ namespace ConfiguratoreVeicoli.Services
 
         private List<string> TrovaDipendenti(string codice) 
         {
+            //scorro la lista di "Richiede" di ciascun optional inserito per vedere se dipende da quello che l'utente vuole rimuovere
+
             List<string> trovati = new List<string>();
             trovati.Add(codice);
 
