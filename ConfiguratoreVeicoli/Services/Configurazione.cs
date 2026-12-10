@@ -69,7 +69,12 @@ namespace ConfiguratoreVeicoli.Services
                 }
             }
 
-            return new Risultato(true, $"Gli optional {string.Join(",",aggiunti)} sono stati aggiunti.");
+            if (aggiunti.Count == 1)
+            {
+                return new Risultato(true, $"L'optional {aggiunti[0]} è stato aggiunto.");
+            }
+
+            return new Risultato(true, $"Gli optional {string.Join(", ", aggiunti)} sono stati aggiunti.");
 
         }
 
@@ -90,6 +95,11 @@ namespace ConfiguratoreVeicoli.Services
             foreach (string s in daRimuovere)
             {
                 _selezionati.Remove(s);
+            }
+
+            if (daRimuovere.Count == 1)
+            {
+                return new Risultato(true, $"L'optional {daRimuovere[0]} è stato rimosso");
             }
 
             return new Risultato(true, $"Rimossi: {string.Join(", ", daRimuovere)}");
@@ -166,6 +176,11 @@ namespace ConfiguratoreVeicoli.Services
             }
 
             return trovati;
+        }
+
+        public bool ESelezionato(string codice)
+        {
+            return _selezionati.Contains(codice);
         }
     }
 }

@@ -13,5 +13,154 @@ namespace ConfiguratoreVeicoli.UI
             _catalogo = catalogo;
             _configurazione = configurazione;
         }
+
+        public void Avvia()
+        {
+            bool continua = true;
+
+            while (continua)
+            {
+                MostraOpzioni();
+                string? scelta = Console.ReadLine();
+                Console.WriteLine();
+
+                switch (scelta)
+                {
+                    case "1":
+                        MostraCatalogo();
+                        break;
+
+                    case "2":
+                        AggiungiOptional();
+                        break;
+
+                    case "3":
+                        RimuoviOptional();
+                        break;
+
+                    case "4":
+                        MostraSelezionati();
+                        break;
+
+                    case "5":
+                        MostraTotale();
+                        break;
+
+                    case "0":
+                        continua = false;
+                        Console.WriteLine("Arrivederci!");
+                        break;
+
+                    default:
+                        Console.WriteLine("Scelta non valida. Si prega di inserire un numero da 1 a 5.");
+                        break;
+
+                }
+
+                Console.WriteLine();
+            }
+        }
+
+        private void MostraTotale()
+        {
+            Console.WriteLine($"Prezzo totale: {_configurazione.CalcolaTotale()} €");
+        }
+
+        private int MostraSelezionati()
+        {
+            List<Optional> selezionati = _configurazione.OttieniSelezionati();
+
+            if (selezionati.Count == 0)
+            {
+                Console.WriteLine("La configurazione è vuota");
+                return 0;
+            }
+            else
+            {
+                Console.WriteLine("Optional selezionati:");
+
+                foreach (Optional optional in selezionati)
+                {
+                    Console.WriteLine($"{optional.Codice} - {optional.Descrizione} - {optional.Prezzo} €");
+                }
+                //Console.WriteLine("Premi 0 per annullare");
+                return 1;
+            }
+        }
+
+        private void RimuoviOptional()
+        {
+            if (MostraSelezionati() == 0)
+            {
+                return;
+            }
+            Console.WriteLine();
+
+            Console.Write("Codice dell'optional da rimuovere: ");
+            string? codice = Console.ReadLine();
+
+            if (string.IsNullOrWhiteSpace(codice))
+            {
+                Console.WriteLine("Nessun codice inserito.");
+                return;
+            }
+
+            Risultato risultato = _configurazione.Rimuovi(codice.Trim());
+            Console.WriteLine(risultato.Messaggio);
+        }
+
+        private void AggiungiOptional()
+        {
+            MostraNonSelezionati();
+            Console.WriteLine();
+
+            Console.Write("Codice dell'optional da aggiungere: ");
+            string? codice = Console.ReadLine();
+
+            if (string.IsNullOrWhiteSpace(codice))
+            {
+                Console.WriteLine("Nessun codice inserito.");
+                return;
+            }
+
+            Risultato risultato = _configurazione.Aggiungi(codice.Trim());
+            Console.WriteLine(risultato.Messaggio);
+        }
+
+        private void MostraCatalogo()
+        {
+            Console.WriteLine("Optional disponibili:");
+
+            foreach (Optional optional in _catalogo.OttieniTutti())
+            {
+                Console.WriteLine($"{optional.Codice} - {optional.Descrizione} - {optional.Prezzo} €");
+            }
+        }
+
+        private void MostraOpzioni()
+        {
+            Console.WriteLine("CONFIGURA IL TUO VEICOLO:");
+            Console.WriteLine("1. Visualizza optional disponibili");
+            Console.WriteLine("2. Aggiungi optional");
+            Console.WriteLine("3. Rimuovi optional");
+            Console.WriteLine("4. Visualizza optional selezionati");
+            Console.WriteLine("5. Visualizza prezzo totale");
+            Console.WriteLine("0. Esci");
+            Console.Write("Scelta: ");
+        }
+
+        private void MostraNonSelezionati()
+        {
+            Console.WriteLine("Quale optional vuoi aggiungere?:");
+
+            foreach (Optional optional in _catalogo.OttieniTutti())
+            {
+                if (!_configurazione.ESelezionato(optional.Codice))
+                {
+                    Console.WriteLine($"{optional.Codice} - {optional.Descrizione} - {optional.Prezzo} €");
+                }
+            }
+            Console.WriteLine("Premi 0 per annullare");
+        }
     }
 }
