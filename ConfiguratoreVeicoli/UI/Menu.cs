@@ -52,7 +52,7 @@ namespace ConfiguratoreVeicoli.UI
                         break;
 
                     default:
-                        Console.WriteLine("Scelta non valida. Si prega di inserire un numero da 1 a 5.");
+                        Console.WriteLine("Scelta non valida. Si prega di inserire un numero da 0 a 5.");
                         break;
 
                 }
@@ -66,14 +66,14 @@ namespace ConfiguratoreVeicoli.UI
             Console.WriteLine($"Prezzo totale: {_configurazione.CalcolaTotale()} €");
         }
 
-        private int MostraSelezionati()
+        private void MostraSelezionati()
         {
             List<Optional> selezionati = _configurazione.OttieniSelezionati();
 
             if (selezionati.Count == 0)
             {
-                Console.WriteLine("La configurazione è vuota");
-                return 0;
+                Console.WriteLine("La configurazione è vuota.");
+                return;
             }
             else
             {
@@ -83,48 +83,59 @@ namespace ConfiguratoreVeicoli.UI
                 {
                     Console.WriteLine($"{optional.Codice} - {optional.Descrizione} - {optional.Prezzo} €");
                 }
-                //Console.WriteLine("Premi 0 per annullare");
-                return 1;
+
             }
         }
 
         private void RimuoviOptional()
         {
-            if (MostraSelezionati() == 0)
+            while (true)
             {
-                return;
+                if (_configurazione.OttieniSelezionati().Count == 0)
+                {
+                    Console.WriteLine("La configurazione è vuota: non ci sono optional da rimuovere.");
+                    return;
+                }
+
+                MostraSelezionati();
+                Console.WriteLine();
+
+                Console.Write("Inserisci il codice dell'optional da rimuovere oppure premi Invio per tornare al menu: ");
+                string? codice = Console.ReadLine();
+
+                if (string.IsNullOrWhiteSpace(codice))
+                {
+                    return;
+                }
+
+                Console.WriteLine();
+                Risultato risultato = _configurazione.Rimuovi(codice.Trim());
+                Console.WriteLine(risultato.Messaggio);
+                Console.WriteLine();
             }
-            Console.WriteLine();
-
-            Console.Write("Codice dell'optional da rimuovere: ");
-            string? codice = Console.ReadLine();
-
-            if (string.IsNullOrWhiteSpace(codice))
-            {
-                Console.WriteLine("Nessun codice inserito.");
-                return;
-            }
-
-            Risultato risultato = _configurazione.Rimuovi(codice.Trim());
-            Console.WriteLine(risultato.Messaggio);
+            
         }
 
         private void AggiungiOptional()
         {
-            MostraNonSelezionati();
-            Console.WriteLine();
-
-            Console.Write("Codice dell'optional da aggiungere: ");
-            string? codice = Console.ReadLine();
-
-            if (string.IsNullOrWhiteSpace(codice))
+            while (true)
             {
-                Console.WriteLine("Nessun codice inserito.");
-                return;
-            }
+                MostraNonSelezionati();
+                Console.WriteLine();
 
-            Risultato risultato = _configurazione.Aggiungi(codice.Trim());
-            Console.WriteLine(risultato.Messaggio);
+                Console.Write("Inserisci il codice dell'optional da aggiungere oppure premi Invio per tornare al menu: ");
+                string? codice = Console.ReadLine();
+
+                if (string.IsNullOrWhiteSpace(codice))
+                {
+                    return;
+                }
+
+                Console.WriteLine();
+                Risultato risultato = _configurazione.Aggiungi(codice.Trim());
+                Console.WriteLine(risultato.Messaggio);
+                Console.WriteLine();
+            }     
         }
 
         private void MostraCatalogo()
@@ -160,7 +171,6 @@ namespace ConfiguratoreVeicoli.UI
                     Console.WriteLine($"{optional.Codice} - {optional.Descrizione} - {optional.Prezzo} €");
                 }
             }
-            Console.WriteLine("Premi 0 per annullare");
         }
     }
 }

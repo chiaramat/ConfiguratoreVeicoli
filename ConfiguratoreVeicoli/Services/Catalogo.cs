@@ -19,13 +19,21 @@ namespace ConfiguratoreVeicoli.Services
 
             List<Optional>? lista = JsonSerializer.Deserialize<List<Optional>>(json, options);
 
-            if (lista != null )
+            if (lista == null || lista.Count == 0)
             {
-                foreach (Optional optional in lista )
-                {
-                    _elenco.Add(optional.Codice, optional);
-                }
+                throw new InvalidDataException("il catalogo è vuoto.");
             }
+
+           
+            foreach (Optional optional in lista )
+            {
+                if (_elenco.ContainsKey(optional.Codice))
+                {
+                    throw new InvalidDataException($"il codice {optional.Codice} compare più di una volta.");
+                }
+                _elenco.Add(optional.Codice, optional);
+            }
+
         }
 
         public List<Optional> OttieniTutti()
